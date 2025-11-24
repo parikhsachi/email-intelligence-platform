@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: email-intelligence-api
+
+aws:
+  region: us-east-1
+  dynamodb:
+    tables:
+      sentiment-aggregates: SentimentAggregates
+      topic-clusters: TopicClusters
+      email-events: EmailEvents
+      response-metrics: ResponseMetrics
+      volume-metrics: VolumeMetrics
+
+logging:
+  level:
+    com.emailinsights: INFO
+    software.amazon.awssdk: WARN

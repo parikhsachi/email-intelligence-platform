@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: email-intelligence-api-mock
+
+# Mock profile - no AWS configuration needed
+# All data is generated in-memory
+
+logging:
+  level:
+    com.emailinsights: DEBUG
+    org.springframework: INFO
