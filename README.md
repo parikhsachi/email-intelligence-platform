@@ -146,25 +146,6 @@ npm start
 **Health:**
 - `GET /api/health`
 
-## Architecture
-
-### Why This Design?
-
-**Event-Driven vs Operational:**
-This system uses asynchronous event processing (S3 → SQS → Lambda → DynamoDB) rather than synchronous request-response patterns, optimized for analytics throughput rather than operational latency.
-
-**Technology Choices:**
-
-- **Bedrock:** Managed AI for multi-dimensional sentiment analysis and topic extraction without model management
-- **DynamoDB:** Time-series optimization with efficient range queries on date keys, high write throughput for burst processing
-- **Pre-Aggregation:** Complex write path but much faster dashboard queries - trade write complexity for read performance
-
-**Key Differences from Operational Systems:**
-- Analytics focus: Historical aggregates vs current state
-- Query patterns: Time-range scans vs point lookups
-- Latency: Seconds acceptable vs milliseconds required
-- Data model: Pre-computed metrics vs transactional records
-
 ## Testing
 
 **Mock Data Demo (No AWS):**
@@ -215,7 +196,3 @@ REACT_APP_API_URL=http://localhost:8080/api
 ## License
 
 MIT License
-
----
-
-Built as a demonstration of analytics platform architecture using modern AWS services and AI.
